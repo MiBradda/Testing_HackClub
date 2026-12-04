@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya | Hack Club</title>
+  <!-- Load Tailwind CSS for responsive utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter and Fredoka fonts for friendly, clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tanBg: '#D2B48C',
+            tanLight: '#E6CEAC',
+            tanDark: '#B8976D',
+            espresso: '#3B281E',
+            hackRed: '#EC3750',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-8px) rotate(1.5deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-tanBg text-espresso min-h-screen flex flex-col justify-center items-center relative overflow-x-hidden selection:bg-hackRed selection:text-white p-6">
+
+  <!-- Decorative subtle radial glow in the background -->
+  <div class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(255,250,240,0.35)_0%,rgba(210,180,140,0)_70%)]"></div>
+
+  <!-- Main Centered Content Card -->
+  <main class="relative z-10 max-w-2xl w-full text-center bg-[#FAF3E8]/90 backdrop-blur-sm border-2 border-espresso/15 rounded-3xl p-8 sm:p-12 shadow-xl transition-transform duration-300 hover:scale-[1.01]">
+    
+    <!-- Hack Club Flag Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-hackRed/10 text-hackRed font-semibold text-sm mb-6 border border-hackRed/20">
+      <span class="w-2 h-2 rounded-full bg-hackRed animate-pulse"></span>
+      <span>Builder &amp; Maker</span>
+    </div>
+
+    <!-- Main Greeting Heading -->
+    <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-espresso leading-tight">
+      Hi! my name is <span class="text-[#8B5A2B] underline decoration-wavy decoration-hackRed/60 underline-offset-8">Aditya</span>, and I like <a href="https://hackclub.com" target="_blank" rel="noopener noreferrer" class="text-hackRed hover:opacity-80 transition-opacity">hackclub</a>.
+    </h1>
+
+    <!-- Subtitle / Flavor Text -->
+    <p class="mt-6 text-base sm:text-lg text-espresso/80 max-w-md mx-auto font-medium">
+      Shipping cool projects, coding with friends, and sipping on vanilla boba tea.
+    </p>
+
+  </main>
+
+  <!-- Fixed Bottom-Right Vanilla Boba Tea SVG Illustration -->
+  <div 
+    id="boba-container"
+    class="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-20 cursor-pointer group select-none animate-float"
+    title="Click for a boba sip!"
+    role="button"
+    tabindex="0"
+    aria-label="Cute vanilla boba tea illustration"
+  >
+    <!-- Interactive Speech Bubble on Hover / Click -->
+    <div id="boba-tooltip" class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute -top-10 right-2 bg-espresso text-[#FAF3E8] text-xs font-semibold px-3 py-1.5 rounded-2xl shadow-md whitespace-nowrap pointer-events-none">
+      Vanilla Boba! 🧋
+      <div class="w-2 h-2 bg-espresso rotate-45 absolute -bottom-1 right-6"></div>
+    </div>
+
+    <!-- Custom SVG Vanilla Boba Tea -->
+    <svg 
+      class="w-28 h-36 sm:w-36 sm:h-48 drop-shadow-xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95" 
+      viewBox="0 0 180 240" 
+      fill="none" 
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <!-- Clip path matching the inside of the cup so liquid and pearls stay neatly inside -->
+        <clipPath id="cupClip">
+          <path d="M46 88 L134 88 L122 206 C121.2 213.8 114.6 219.5 106.8 219.5 L73.2 219.5 C65.4 219.5 58.8 213.8 58 206 L46 88 Z" />
+        </clipPath>
+
+        <!-- Creamy Vanilla Milk Tea Gradient -->
+        <linearGradient id="vanillaTea" x1="90" y1="95" x2="90" y2="220" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFDF8" />
+          <stop offset="55%" stop-color="#F7EBD5" />
+          <stop offset="100%" stop-color="#EAD4B0" />
+        </linearGradient>
+
+        <!-- Wide Boba Straw Gradient -->
+        <linearGradient id="strawGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#EC3750" />
+          <stop offset="50%" stop-color="#FF5A70" />
+          <stop offset="100%" stop-color="#C9223A" />
+        </linearGradient>
+      </defs>
+
+      <!-- Soft Ground Shadow -->
+      <ellipse cx="90" cy="226" rx="44" ry="8" fill="#3B281E" fill-opacity="0.18" />
+
+      <!-- Back Half of Wide Straw (above dome lid) -->
+      <g transform="rotate(14 98 65)">
+        <rect x="92" y="10" width="16" height="85" rx="4" fill="url(#strawGrad)" stroke="#3B281E" stroke-width="3" />
+        <!-- Straw Highlight -->
+        <rect x="96" y="14" width="3" height="75" rx="1.5" fill="#FFFFFF" fill-opacity="0.45" />
+      </g>
+
+      <!-- Dome Lid Back -->
+      <path 
+        d="M44 84 C44 50, 136 50, 136 84" 
+        fill="#FFFFFF" 
+        fill-opacity="0.45" 
+        stroke="#3B281E" 
+        stroke-width="3.5" 
+        stroke-linecap="round"
+      />
+
+      <!-- Cup Contents (Clipped inside cup shape) -->
+      <g clip-path="url(#cupClip)">
+        <!-- Cup Interior Background -->
+        <rect x="40" y="85" width="100" height="140" fill="#FFFFFF" fill-opacity="0.35" />
+
+        <!-- Submerged Part of the Wide Straw -->
+        <g transform="rotate(14 98 65)">
+          <rect x="92" y="80" width="16" height="130" rx="4" fill="url(#strawGrad)" fill-opacity="0.7" />
+        </g>
+
+        <!-- Creamy Vanilla Milk Tea Liquid -->
+        <path 
+          d="M42 106 Q66 100 90 106 T138 106 L138 225 L42 225 Z" 
+          fill="url(#vanillaTea)" 
+        />
+
+        <!-- Top Cream Foam Wave -->
+        <path 
+          d="M42 106 Q66 100 90 106 T138 106" 
+          stroke="#FFFFFF" 
+          stroke-width="4" 
+          stroke-linecap="round"
+          fill="none"
+        />
+
+        <!-- Tiny Vanilla Bean Specks in the Milk Tea -->
+        <circle cx="68" cy="135" r="1.2" fill="#6E4E37" fill-opacity="0.55" />
+        <circle cx="110" cy="148" r="1.3" fill="#6E4E37" fill-opacity="0.55" />
+        <circle cx="82" cy="162" r="1.1" fill="#6E4E37" fill-opacity="0.5" />
+        <circle cx="102" cy="126" r="1.2" fill="#6E4E37" fill-opacity="0.5" />
+        <circle cx="74" cy="175" r="1.3" fill="#6E4E37" fill-opacity="0.55" />
+
+        <!-- Translucent Ice Cubes -->
+        <g transform="rotate(-12 68 118)">
+          <rect x="57" y="107" width="22" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.65" stroke="#E5D5BC" stroke-width="2" />
+          <path d="M61 111 L72 111" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <g transform="rotate(18 106 116)">
+          <rect x="95" y="105" width="22" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.65" stroke="#E5D5BC" stroke-width="2" />
+          <path d="M99 109 L110 109" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <g transform="rotate(6 88 128)">
+          <rect x="78" y="118" width="20" height="20" rx="5" fill="#FFFFFF" fill-opacity="0.55" stroke="#E5D5BC" stroke-width="1.5" />
+        </g>
+
+        <!-- Dark Tapioca Pearls (Boba) at the Bottom -->
+        <g id="boba-pearls">
+          <!-- Bottom row -->
+          <circle cx="66" cy="211" r="7.5" fill="#2A1B14" />
+          <circle cx="64" cy="209" r="2" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <circle cx="81" cy="212" r="8" fill="#23150F" />
+          <circle cx="78.5" cy="209.5" r="2.2" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <circle cx="97" cy="212" r="8" fill="#2A1B14" />
+          <circle cx="94.5" cy="209.5" r="2" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <circle cx="112" cy="211" r="7.5" fill="#23150F" />
+          <circle cx="110" cy="209" r="2" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <!-- Second row -->
+          <circle cx="62" cy="197" r="7.5" fill="#23150F" />
+          <circle cx="60" cy="195" r="2" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <circle cx="75" cy="199" r="8" fill="#2A1B14" />
+          <circle cx="72.5" cy="196.5" r="2.2" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <circle cx="90" cy="198" r="8" fill="#23150F" />
+          <circle cx="87.5" cy="195.5" r="2" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <circle cx="105" cy="199" r="8" fill="#2A1B14" />
+          <circle cx="102.5" cy="196.5" r="2" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <circle cx="117" cy="196" r="7" fill="#23150F" />
+          <circle cx="115" cy="194" r="1.8" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <!-- Floating pearls -->
+          <circle cx="68" cy="184" r="7" fill="#2A1B14" />
+          <circle cx="66" cy="182" r="1.8" fill="#FFFFFF" fill-opacity="0.35" />
+
+          <circle cx="98" cy="185" r="7.5" fill="#23150F" />
+          <circle cx="95.5" cy="182.5" r="2" fill="#FFFFFF" fill-opacity="0.35" />
+        </g>
+
+        <!-- Cute Kawaii Face on the Cup -->
+        <g transform="translate(0, 4)">
+          <!-- Left Eye -->
+          <circle cx="76" cy="152" r="4" fill="#3B281E" />
+          <circle cx="74.8" cy="150.8" r="1.4" fill="#FFFFFF" />
+          <!-- Right Eye -->
+          <circle cx="104" cy="152" r="4" fill="#3B281E" />
+          <circle cx="102.8" cy="150.8" r="1.4" fill="#FFFFFF" />
+          <!-- Rosy Cheeks -->
+          <ellipse cx="68" cy="157" rx="4.5" ry="2.5" fill="#FF8FA3" fill-opacity="0.7" />
+          <ellipse cx="112" cy="157" rx="4.5" ry="2.5" fill="#FF8FA3" fill-opacity="0.7" />
+          <!-- Cute Smile -->
+          <path d="M86 155 Q90 160 94 155" stroke="#3B281E" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        </g>
+      </g>
+
+      <!-- Cup Outer Outline -->
+      <path 
+        d="M46 88 L134 88 L122 206 C121.2 213.8 114.6 219.5 106.8 219.5 L73.2 219.5 C65.4 219.5 58.8 213.8 58 206 L46 88 Z" 
+        stroke="#3B281E" 
+        stroke-width="3.5" 
+        stroke-linejoin="round"
+        fill="none"
+      />
+
+      <!-- Cup Glass Shine Highlight -->
+      <path 
+        d="M54 98 L62 195" 
+        stroke="#FFFFFF" 
+        stroke-width="3.5" 
+        stroke-linecap="round" 
+        stroke-opacity="0.65"
+      />
+
+      <!-- Dome Lid Rim (Sealing Ring) -->
+      <rect 
+        x="40" 
+        y="82" 
+        width="100" 
+        height="8" 
+        rx="4" 
+        fill="#FFFFFF" 
+        stroke="#3B281E" 
+        stroke-width="3.5" 
+      />
+
+      <!-- Dome Lid Opening Hole around Straw -->
+      <ellipse cx="94" cy="59" rx="11" ry="3.5" fill="#3B281E" fill-opacity="0.25" />
+    </svg>
+  </div>
+
+  <!-- Minimal Vanilla JS for fun interactive boba tooltip feedback -->
+  <script>
+    const bobaContainer = document.getElementById('boba-container');
+    const bobaTooltip = document.getElementById('boba-tooltip');
+    const messages = [
+      'Vanilla Boba! 🧋',
+      'Hack Club rocks! 🚀',
+      'Yum, tapioca pearls! ✨',
+      'Stay hydrated & code! 💻'
+    ];
+    let msgIndex = 0;
+
+    function cycleBobaMessage() {
+      msgIndex = (msgIndex + 1) % messages.length;
+      const textNode = bobaTooltip.firstChild;
+      if (textNode) {
+        textNode.textContent = messages[msgIndex] + ' ';
+      }
+      bobaTooltip.classList.remove('opacity-0');
+      bobaTooltip.classList.add('opacity-100');
+      clearTimeout(window.bobaTimer);
+      window.bobaTimer = setTimeout(() => {
+        bobaTooltip.classList.remove('opacity-100');
+        bobaTooltip.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    bobaContainer.addEventListener('click', cycleBobaMessage);
+    bobaContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cycleBobaMessage();
+      }
+    });
+  </script>
+</body>
+</html>
